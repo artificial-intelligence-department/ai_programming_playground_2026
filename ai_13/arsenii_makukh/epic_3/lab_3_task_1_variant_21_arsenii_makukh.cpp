@@ -23,7 +23,7 @@ int main() {
         double x = a + i * h;
         double Sn = 0;
 
-        for (int j = 0; j <= n; j++) {
+        for (int j = 0; j < n; j++) {
             Sn += pow(-1, j) * pow(x, 2 * j + 1) / (2 * j + 1);
         }
 
@@ -39,12 +39,7 @@ int main() {
 
         double y = atan(x);
 
-        cout << "x = " << x
-             << " | y = " << y
-             << " | Sn = " << Sn
-             << " | Se = " << Se
-             << " | |y-Sn| = " << fabs(y - Sn)
-             << " | |y-Se| = " << fabs(y - Se) << endl;
+        cout << "X = " << x << " | SN = " << Sn << " | SE = " << Se << " | Y = " << y << endl;
     }
 
     return 0;

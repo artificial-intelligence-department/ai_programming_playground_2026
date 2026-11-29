@@ -56,10 +56,11 @@ void spendingStats(double budget, double spending[], int n) {
     double total_spent = totalSpending(spending, n), remainder = budget - total_spent, shopping_total = 0;
     int days_of_shopping = 0;
 
-    for (int i = 1; i < n; i++) {
-        if (spending[i] < min_spent) {
-            min_spent = spending[i];
+    for (int i = 0; i < n; i++) {
+        if (spending[i] == 0) {
+            continue;
         }
+
         shopping_total += spending[i];
         days_of_shopping++;
     }
@@ -86,8 +87,6 @@ void spendingStats(double budget, double spending[], int n) {
     }
 
     cout << "\nМінімальні витрати за день: " << min_spent << " грн" << endl;
-    cout << "Максимальні витрати за день: " << max_spent << " грн" << endl;
-    cout << "Сумарні витрати: " << total_spent << " грн" << endl;
 
     if (remainder < 0) {
         cout << "Перевитрата понад бюджет: " << abs(remainder) << " грн" << endl;
@@ -95,6 +94,8 @@ void spendingStats(double budget, double spending[], int n) {
         cout << "Залишок бюджету: " << remainder << " грн" << endl;
     }
 
+    cout << "Сумарні витрати: " << total_spent << " грн" << endl;
+    cout << "Перевитрата понад бюджет: " << abs(remainder) << " грн" << endl;
     cout << "Днів з покупками: " << days_of_shopping << endl;
     cout << "Середні витрати за такий день: " << avg_spent << " грн" << endl;
 
@@ -143,11 +144,23 @@ void mostExpensiveDays (double spending[], int n) {
         }
     }
 
-    cout << "\nТоп-3 витрат: " << sorted_spending[0] << ", " << sorted_spending[1] << ", " << sorted_spending[2] << " грн" << endl;
+    cout << "\nТоп-3 витрат: ";
+
+    int count = (n < 3) ? n : 3;
+
+    for (int i = 0; i < count; i++) {
+        if (i > 0) {
+            cout << ", ";
+        }
+        cout << sorted_spending[i];
+    }
+    cout << " грн" << endl;
 }
 
 int main() {
-    int budget = 0, n = 0;
+    const int MAX_DAYS = 31;
+    double budget = 0;
+    int n = 0;
     int menu_choice;
 
     cout << fixed << setprecision(2);
@@ -157,7 +170,8 @@ int main() {
 
     cout << "Кількість днів обліку: ";
     cin >> n;
-    double spending[n];
+
+    double spending[MAX_DAYS];
 
     cout << "Витрати по днях, грн: ";
     for (int i = 0; i < n; i++) {
@@ -170,8 +184,7 @@ int main() {
             string input;
             getline(cin >> ws, input);
 
-            if (input.length() != 1 ||
-                input[0] < '0' || input[0] > '4') {
+            if (input.length() != 1 || input[0] < '0' || input[0] > '4') {
                 cout << "Некоректний ввід!" << endl;
                 goto home;
             }
@@ -192,12 +205,8 @@ int main() {
                     mostExpensiveDays(spending, n);
                     break;
                 case 0:
-                    cout << "Ви вийшли." << endl;
+                    cout << "\nВи вийшли." << endl;
                     return 0;
-                default:
-                    goto home;
-                    cout << "\nНеправильний пункт меню." << endl;
-                    break;
             }
     } while (menu_choice != 0);
 
