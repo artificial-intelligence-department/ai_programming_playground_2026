@@ -36,12 +36,18 @@ int main() {
     // Динамічне виділення пам'яті під масив витрат
     double *spending = new double[n];
 
-    cout << "Введіть витрати по днях (" << n << " чисел через пробіл): ";
+cout << "Введіть витрати по днях (" << n << " чисел через пробіл): ";
     for (int i = 0; i < n; ++i) {
-        while (!(cin >> spending[i]) || spending[i] < 0) {
-            cout << "Помилка для дня " << (i + 1) << ". Введіть невід'ємну суму витрат: ";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        while (true) {
+            if (!(cin >> spending[i])) {
+                cout << "Помилка для дня " << (i + 1) << " (введено не число). Введіть суму для дня " << (i + 1) << " та решти днів: ";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            } else if (spending[i] < 0) {
+                cout << "Помилка для дня " << (i + 1) << " (" << spending[i] << " < 0). Введіть нове число тільки для дня " << (i + 1) << ": ";
+            } else {
+                break;
+            }
         }
     }
 
