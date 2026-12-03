@@ -43,8 +43,9 @@ void showSpendingByDays(double spending[], int n) {
 }
 
 double totalSpending(double spending[], int n) {
-    if (n == 0)
+    if (n == 0) {
         return 0;
+    }
 
     return spending[n - 1] + totalSpending(spending, n - 1);
 }
@@ -87,6 +88,8 @@ void spendingStats(double budget, double spending[], int n) {
     }
 
     cout << "\nМінімальні витрати за день: " << min_spent << " грн" << endl;
+    cout << "Максимальні витрати за день: " << max_spent << "грн" << endl;
+    cout << "Сумарні витрати: " << total_spent << " грн" << endl;
 
     if (remainder < 0) {
         cout << "Перевитрата понад бюджет: " << abs(remainder) << " грн" << endl;
@@ -94,8 +97,6 @@ void spendingStats(double budget, double spending[], int n) {
         cout << "Залишок бюджету: " << remainder << " грн" << endl;
     }
 
-    cout << "Сумарні витрати: " << total_spent << " грн" << endl;
-    cout << "Перевитрата понад бюджет: " << abs(remainder) << " грн" << endl;
     cout << "Днів з покупками: " << days_of_shopping << endl;
     cout << "Середні витрати за такий день: " << avg_spent << " грн" << endl;
 
