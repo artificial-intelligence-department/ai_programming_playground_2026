@@ -3,22 +3,27 @@
 using namespace std;
 
 int main() {
-    int n;
+    long long n;
     cin >> n;
 
-    if (n == 0) {
-        cout << 0;
+    if (n <= 0) {
+        cout << "BAD";
         return 0;
     }
 
-    int temp = n;
+    long long temp = n;
     int count = 0;
-    while (temp != 0) {
+    while (temp != 0) { //9.в коді використаний while цикл для підрахунку кількості цифр у числі
         temp /= 10;
         count++;
     }
 
-    int* arr = new int[count];
+    if (count < 2) {
+        cout << "BAD";
+        return 0;
+    }
+
+    int* arr = new int[count]; //6.в коді використаний одновимірний масив щоб записати число по цифрах
     
     for (int i = count - 1; i >= 0; i--) {
         arr[i] = n % 10;
@@ -26,22 +31,23 @@ int main() {
     }
 
     bool valid_pr = false;
-    if(arr[0] == 5 && (arr[1] == 1 || arr[1] == 2 || arr[1] == 3 || arr[1] == 4 || arr[1] == 5)){
+    if (arr[0] == 5 && (arr[1] >= 1 && arr[1] <= 5)) {
         valid_pr = true;
     }
 
-    for(int i = 0; i < count; i++){
-        if((i + 1) % 2 == 1){
-            arr[i] *= 2;
+    for (int i = count - 2; i >= 0; i -= 2) {
+        arr[i] *= 2;
+        if (arr[i] > 9) {
+            arr[i] -= 9;
         }
     }
 
     long sum = 0;
-    for(int i = 0; i < count; i++){
+    for (int i = 0; i < count; i++) {
         sum += arr[i];
     }
 
-    if(sum % 10 == 0 && valid_pr){
+    if (sum % 10 == 0 && valid_pr) {
         cout << "VALID";
     } else {
         cout << "BAD";
