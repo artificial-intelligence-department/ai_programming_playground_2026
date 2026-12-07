@@ -6,7 +6,8 @@
 
 using namespace std;
 
-struct Keyboard {
+struct Keyboard {   // власна структура даних: клавіатура зі станом Caps Lock і послідовністю натискань
+
     string keys;
     bool caps;
 };
@@ -23,9 +24,9 @@ int main() {
 
     int i = 0;
 
-    do {
+    do {    // do while: цикл обробки натискань
         if (i == n) {
-            break;
+            break; // break: вихід з циклу, коли всі натискання оброблено
         }
 
         char ch = keyboard.keys[i];
@@ -34,10 +35,10 @@ int main() {
         if (ch == '#') {
             keyboard.caps = !keyboard.caps;
 
-            continue;
+            continue; // continue: Caps Lock нічого не друкує, переходимо до наступного символу
         }
 
-        if (keyboard.caps) {
+        if (keyboard.caps) {    // умовний оператор: верхній регістр, якщо Caps Lock увімкнено
             ch = char(toupper(ch));
         }
 

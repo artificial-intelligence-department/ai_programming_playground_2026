@@ -7,12 +7,12 @@ using namespace std;
 
 int main() {
     double y;
-    int count = 0;
+    int count = 0;    // int: лічильник кількості від'ємних значень функції
 
-    for (double x = 0.3; x <= 5; x += 0.1) {
-        y = cos(pow(x, 2)) * exp(-x);
+    for (double x = 0.3; x <= 5; x += 0.1) {    // for: перебір x від 0.3 до 5 з кроком 0.1
+        y = cos(pow(x, 2)) * exp(-x); // математичні функції cos, pow, exp
 
-        if (y < 0) {
+        if (y < 0) {    // умовний оператор: перевірка, чи значення функції від'ємне
             count++;
         }
     }
