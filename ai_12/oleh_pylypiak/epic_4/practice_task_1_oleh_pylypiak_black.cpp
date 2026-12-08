@@ -1,22 +1,26 @@
+/*  Practise task 
+    Автор:Пилип'як Олег Васильович
+    Група: ШІ-12, 3-тя група*/
 #include <iostream>
 #include <iomanip>
 using namespace std;
 const char yaskravist[]= " .:-=+*#%@";
 
 void showImg(int **img, int rows, int cols){
+    cout << "Зображення " << rows << " x " << cols << ": " << endl;
     for(int i=0; i<rows; i++){
         for(int j=0; j<cols; j++){
                 cout << img[i][j] << " ";
         } 
         cout << endl; 
     }
+    cout << endl << "Малюнок: " << endl;
     for(int i=0; i<rows; i++){
         for(int j=0; j<cols; j++){
                 cout << yaskravist[img [i][j]] << " ";
         } 
         cout << endl; 
     }
-    cout << "Розмір матриці: " << rows << "*" << cols << endl;
 }
 
 void findExtremes(int **img, int rows, int cols, int &minRow, int &minCol, int &maxRow, int &maxCol){
@@ -42,7 +46,7 @@ void findExtremes(int **img, int rows, int cols, int &minRow, int &minCol, int &
         }
     }
 }
-//Переписати Обхід рядка у цьому пункті виконується через вказівник: int *row = img[i]; і звернення виду *(row + j). Індексація виду img[i][j] тут не застосовується.
+
 void statYaskr(int **img, int rows, int cols){
     int minRow=0;
     int minCol=0;
@@ -62,7 +66,7 @@ void statYaskr(int **img, int rows, int cols){
         }
         avgRyadka[i]=total/cols;
     }
-    cout << "Середня яскравість: " << sum/(rows*cols) << endl;
+    cout << "Середня яскравість: " << fixed << setprecision(2) << sum/(rows*cols) << defaultfloat << setprecision(6) << endl;
     cout << "Середня по рядках: ";
     int j=0;
     while(j<rows){
