@@ -5,18 +5,16 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
-#include <string>
-#include <sstream>
 
 using namespace std;
 
 const int MAX_DAYS = 31;                 // максимальна кількість днів обліку
 
-// Читає невід'ємне число. Якщо ввід некоректний - просить ввести ще раз.
+// Читає невід'ємне скінченне число. Якщо ввід некоректний - просить ввести ще раз.
 // Якщо ввід закінчився (EOF) - повертає -1.
 double readNonNegative() {
     double x;
-    while (!(cin >> x) || x < 0) {
+    while (!(cin >> x) || !isfinite(x) || x < 0) {
         if (cin.eof()) {                 // ввід закінчився - повертаємо -1
             return -1;
         }
@@ -42,36 +40,18 @@ int readInt(int low, int high) {
     return x;
 }
 
-// Читає витрати одним рядком і перевіряє кількість та значення сум.
+// Читає витрати по днях напряму через readNonNegative().
 bool readDailySpending(double spending[], int days) {
-    cin.ignore(1000, '\n');
-    string line;
-    while (true) {
-        cout << "Витрати по днях (грн): ";
-        if (!getline(cin, line)) {
+    cout << "Витрати по днях (грн, введіть " << days << " сум через пробіл або Enter):\n";
+    for (int i = 0; i < days; ++i) {
+        double amount = readNonNegative();
+        if (amount < 0) {                // якщо стався EOF
             return false;
         }
-
-        istringstream input(line);
-        int entered = 0;
-        bool valid = true;
-        while (true) {
-            input >> ws;
-            if (input.eof()) break;
-            double amount;
-            if (!(input >> amount) || !isfinite(amount) || amount < 0 || entered >= days) {
-                valid = false;
-                break;
-            }
-            spending[entered++] = amount;
-        }
-
-        if (valid && entered == days) {
-            return true;
-        }
-        cout << "Помилка: введіть рівно " << days
-             << " сум (0 або більше), розділених пробілами." << "\n";
+        spending[i] = amount;
     }
+    cin.ignore(1000, '\n');              // очищаємо буфер, якщо користувач ввів зайві числа
+    return true;
 }
 
 // Пошук мінімуму та максимуму; результати повертаються через параметри-посилання.
