@@ -54,14 +54,26 @@ bool readDailySpending(double spending[], int days) {
     return true;
 }
 
-// Пошук мінімуму та максимуму; результати повертаються через параметри-посилання.
-void findMinimumAndMaximum(const double spending[], int days,
-                           double& minimum, double& maximum) {
-    minimum = maximum = spending[0];
+// Пошук мінімальних витрат за день.
+double findMinimum(const double spending[], int days) {
+    double minimum = spending[0];
     for (int i = 1; i < days; ++i) {
-        if (spending[i] < minimum) minimum = spending[i];
-        if (spending[i] > maximum) maximum = spending[i];
+        if (spending[i] < minimum) {
+            minimum = spending[i];
+        }
     }
+    return minimum;
+}
+
+// Пошук максимальних витрат за день.
+double findMaximum(const double spending[], int days) {
+    double maximum = spending[0];
+    for (int i = 1; i < days; ++i) {
+        if (spending[i] > maximum) {
+            maximum = spending[i];
+        }
+    }
+    return maximum;
 }
 
 // РЕКУРСІЯ: сума перших `days` елементів.
@@ -83,8 +95,8 @@ void showDailySpending(const double spending[], int days) {
 
 // Пункт меню 2: статистика витрат.
 void showStatistics(const double spending[], int days, double budget) {
-    double minimum, maximum;
-    findMinimumAndMaximum(spending, days, minimum, maximum);
+    const double minimum = findMinimum(spending, days);
+    const double maximum = findMaximum(spending, days);
     const double total = recursiveSum(spending, days);
     const double balance = budget - total;
 
