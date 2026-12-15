@@ -2,6 +2,7 @@
 using namespace std;
 int main()
 {
+    //Мені здається в третьомі і четвертому тест кейсі помилки
     int sum, age, card, day;
     cin >>sum >>age >>card >>day;
     if(sum<0 || sum>1000000 || age<0 || age>120 || day<1 || day>7)
