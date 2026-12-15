@@ -43,6 +43,5 @@ int main() {
     cout << discount << "\n";
     cout << sum - final_sum << "\n";
     cout << final_sum << "\n";
-
     return 0;
 }

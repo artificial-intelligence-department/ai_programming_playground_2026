@@ -22,4 +22,5 @@ int main() {
         }
     }
     // функція maxDivider
+    return 0;
 }
