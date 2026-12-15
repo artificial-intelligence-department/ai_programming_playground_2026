@@ -28,14 +28,16 @@ int main(){
             }
         }
     }
-
+    
     int k = 0;
     int i = 0;
-        while(b>=p[i]){
+    int temp = b;
+        while(b >= p[i]){
             b = b - p[i];
             
             i++;
         }
+
         int sum = 0;
         if (n>1){
         sum = p[i] + p[i-1];
@@ -51,6 +53,10 @@ int main(){
             }
         }
 
+        if (i == 0 || sum == 0 || sum > temp){
+            cout << "NO";
+        } else {
     cout << sum << endl;
     cout << k << endl;
+        }
 }
