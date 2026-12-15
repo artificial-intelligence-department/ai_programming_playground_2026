@@ -12,12 +12,15 @@ int main (){
         printf("Помилка введення! \n") ;
         return 0;
     }
-
+   
     char **a = new char*[n];
     for(int i = 0; i < n; i++){
         a[i] = new char[m];
     }
 
+
+
+    
     int *countV = new int[n];
     int *countTheBig = new int[n];
 
