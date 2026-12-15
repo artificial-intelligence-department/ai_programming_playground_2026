@@ -25,6 +25,11 @@ int main (){
         return 0;
         }
     }
+     switch (f){
+        case 1:
+            break;
+        ... // опрацювання різних кейсів + сум кейсів
+    }
 
 
     return 0;
