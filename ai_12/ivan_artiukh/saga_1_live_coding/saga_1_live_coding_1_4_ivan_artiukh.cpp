@@ -25,14 +25,14 @@ bool pop(receipt &a){
 void print(receipt &a){
     long double total = 0;
     for(int i = 0; i < a.size; i++){
-        total += a.items[i].price;
+        total += a.items[i].price * a.items[i].qty;
         printf("%s %d %.2lf\n", a.items[i].name, a.items[i].qty, a.items[i].price);
     }
     double toPay = total;
-    if(total > 1000.0l){
-        toPay *= 0.95;
+    if(total > 100000.0l){
+        toPay *= 0.95l;
     }
-    printf("%TOTAL: %lf\nPAY: %lf\n", total, toPay);
+    printf("TOTAL: %.2lf\nPAY: %.2lf\n", total/100, toPay/100);
 }
 
 int main(){
@@ -51,7 +51,7 @@ int main(){
         scanf(" %20s", a.items[n].name);
     
         cin >> a.items[n].price >> a.items[n].qty;
-            a.size ++;
+        a.size ++;
         } 
         else if(strcmp(query, "PRINT") == 0){
             print(a);
