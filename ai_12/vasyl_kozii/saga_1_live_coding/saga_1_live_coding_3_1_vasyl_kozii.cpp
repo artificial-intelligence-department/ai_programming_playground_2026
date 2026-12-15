@@ -4,7 +4,26 @@ int main()
 {
     //Мені здається в третьомі і четвертому тест кейсі помилки
     int sum, age, card, day;
-    cin >>sum >>age >>card >>day;
+    if(!(cin >>sum))
+    {
+        cout <<"Не правильний ввід";
+        return 0;
+    }
+    if(!(cin >>age))
+    {
+        cout <<"Не правильний ввід";
+        return 0;
+    }
+    if(!(cin >>card))
+    {
+        cout <<"Не правильний ввід";
+        return 0;
+    }
+    if(!(cin >>day))
+    {
+        cout <<"Не правильний ввід";
+        return 0;
+    }
     if(sum<0 || sum>1000000 || age<0 || age>120 || day<1 || day>7)
     {
         cout <<"Введенні дані не правильні";
