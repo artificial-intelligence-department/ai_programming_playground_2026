@@ -4,7 +4,9 @@ using namespace std;
 
 int main(){
     int m, f;
-    cin>>m>>f;
+    do{
+        cin>>m>>f;
+    }while(cin.fail());
     bool posible = 1;
     int arr_m[4]={};
     int arr_f[4]={};
