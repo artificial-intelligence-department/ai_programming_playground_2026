@@ -42,6 +42,7 @@ void analyse(char* arr, int& free, int& longest, int& sum)
             streak = 0;
         }
     }
+    if(streak > longest) longest = streak;
     sum += free;
 }
 
