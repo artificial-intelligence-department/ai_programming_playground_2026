@@ -31,7 +31,7 @@ int main(){
     }
 
     for (int i = 0; i<s-1; i++){
-        for (int j = i+1; j<s; j++){
+        for (int j = i+1; j<s; j++){ //тут це теж працює, але краще було bubble sort
             if (priceSum(stores[i], p) > priceSum(stores[j], p)){
                 Store temp = stores[i];
                 stores[i] = stores[j];
