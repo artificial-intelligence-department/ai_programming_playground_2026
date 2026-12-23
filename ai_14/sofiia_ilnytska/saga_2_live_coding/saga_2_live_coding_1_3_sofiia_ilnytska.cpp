@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdio>
 using namespace std;
 void findMax(int** table, int n, int m, int& column, int& row) {
     int maxNumber = table[0][0];
