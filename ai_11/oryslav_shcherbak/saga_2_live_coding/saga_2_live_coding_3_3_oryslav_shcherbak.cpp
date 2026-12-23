@@ -47,7 +47,7 @@ int main(){
         *min = *max;
         *max = temp;
         min++;
-        max++;
+        max--;
     }
     for(int* p = arr; p < arr + n; p++){
         printf("%d ", *p);
