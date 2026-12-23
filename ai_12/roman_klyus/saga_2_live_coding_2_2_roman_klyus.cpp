@@ -39,7 +39,7 @@ int main() {
                 max_count = count;
                 count = 0;
                 max_count_width = width;
-                if (min_first_idx < first_idx) min_first_idx = first_idx;
+                min_first_idx = first_idx;
             }
             }
         }
