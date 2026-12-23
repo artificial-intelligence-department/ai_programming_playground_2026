@@ -14,8 +14,24 @@ int main (){
         return 0;
     }
     printf("%d", code);
-    int count = 0;
+
+    int c_first;
+    int c_second;
     int m;
+    if (c_first > c_second){
+        m = c_first - c_second;
+    } else {
+        m = c_second - c_first; 
+    }
+    int count = m / 1000;
+    int obl1 = c_first / 1000;
+    int obl2 = c_second / 1000;
+    int f;
+    if (c_first != c_second){
+        f = 1500;
+    } else {
+        f = 0;
+    }
     switch(count){
         case 0: m = 3000; break;
         case 1: m = 5000; break;
@@ -23,5 +39,8 @@ int main (){
         case 3: m = 8000; break;
         default: m = 12000; break;
     }
+    int k = w * 200;
+    int sum = m + f + k;
+    printf("%d", sum); 
     return 0;
 }
