@@ -45,5 +45,4 @@ int countDoza( int days, int a, int b, int M) {
    cout << firstDay << endl;
 
    return 0;
-
 }
