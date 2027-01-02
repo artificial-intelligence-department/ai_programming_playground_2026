@@ -1,0 +1,18 @@
+[33mcommit d77a52ade4f77029325e41d4761082d38cfb1c04[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mepic_4_olena_kavaler[m[33m)[m
+Author: Olena Kavaler <olena.kavaler.shi.2026@lpnu.ua>
+Date:   Sat Oct 24 22:59:28 2026 +0000
+
+    Epic 4 - Olena Kavaler
+    
+    Update Epic 4 report
+
+ .../epic_4/algotester_task_2_variant_2_olena_kavaler      | Bin [31m0[m -> [32m33560[m bytes
+ .../epic_4/algotester_task_2_variant_2_olena_kavaler.cpp  |  58 [32m+++++++[m
+ .../epic_4/algotester_task_3_variant_2_olena_kavaler.cpp  |  44 [32m+++++[m
+ .../olena_kavaler/epic_4/epic_4_report_olena_kavaler.docx | Bin [31m0[m -> [32m3642590[m bytes
+ .../epic_4/lab_4_task_1_variant_21_olena_kavaler.cpp      |  68 [32m++++++++[m
+ .../epic_4/lab_5_task_1_variant_21_olena_kavaler.cpp      |  73 [32m+++++++++[m
+ .../epic_4/practice_task_1_olena_kavaler.cpp              | 218 [32m+++++++++++++++++++++++++[m
+ .../self_practice_algotester_task_1_olena_kavaler.cpp     |  67 [32m++++++++[m
+ .../self_practice_algotester_task_2_olena_kavaler.cpp     |  66 [32m++++++++[m
+ 9 files changed, 594 insertions(+)
